@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataBroker — Spring Boot microservices for data pipelines &amp; usage billing · Avinash Kumar</title>
+<meta name="description" content="Case study: a data marketplace on Java 17 / Spring Boot 3 microservices — a streaming DAG engine with back-pressure, seven live connectors, PII masking and usage-based billing.">
+<link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/databroker.html">
+<meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DataBroker — data pipelines & usage billing on Spring Boot microservices">
+<meta property="og:description" content="A streaming DAG engine that processes a 2M-row file in a 256 MB heap, seven live connectors and BigDecimal usage billing.">
+<meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../index.html#work" class="is-active">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-sm nav-resume" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Résumé</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#approach">Approach</a>
+  <a href="../index.html#experience">Experience</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="btn btn-primary" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Download résumé</a>
+</div>
+
+<main id="main" class="wrap">
+  <a class="crumb" href="../index.html#work"><svg><use href="#i-arrow-left"/></svg>All work</a>
+
+  <header class="case-hero">
+    <div class="tags"><span class="tag tag-accent">Case study · Java microservices</span><span class="tag">Data engineering</span><span class="tag">Personal project</span></div>
+    <h1>DataBroker</h1>
+    <p class="case-tagline">A data marketplace on Spring Boot microservices — visual ETL pipelines, live connectors and usage-based billing.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Role</dt><dd>Sole engineer</dd></div>
+      <div class="fact"><dt>When</dt><dd>2026</dd></div>
+      <div class="fact"><dt>Architecture</dt><dd>5 Spring Boot 3 services · Docker Compose</dd></div>
+      <div class="fact"><dt>Code</dt><dd><span class="private"><svg><use href="#i-lock"/></svg>Private · walkthrough on request</span></dd></div>
+    </dl>
+  </header>
+
+  <figure class="case-visual reveal">
+    <a class="frame zoom" href="../assets/img/work/databroker-studio.jpg" data-zoom data-caption="Pipeline Studio: a dry run of the first 1,000 records shows the count at every node (1,000 → 901 → 132), the output size and the estimated charge. Nothing is delivered or billed during a preview.">
+      <div class="frame-bar"><i></i><i></i><i></i><span>DataBroker · Pipeline Studio · dry run</span></div>
+      <img src="../assets/img/work/databroker-studio.jpg" alt="Pipeline Studio showing a seven-node pipeline and a dry-run table of records in and out per step" width="1600" height="1000">
+    </a>
+    <figcaption class="shot-caption">Pipeline Studio: Source → Read CSV → two filters → Mask PII → Write NDJSON → buyer. The dry run reports records in and out, output size and time for every node, plus the estimated charge — without delivering or billing anything.</figcaption>
+  </figure>
+  <div class="gallery reveal" style="grid-template-columns: 1.4fr 1fr">
+    <figure>
+      <a class="frame zoom" href="../assets/img/work/databroker-ops.jpg" data-zoom data-caption="Operations dashboard during a live run: 1M synthetic rows at 245,566 records/s and 25 MB/s, with KPIs and a data-flow view sized by volume delivered."><div class="frame-bar"><i></i><i></i><i></i><span>Operations · live run</span></div><img src="../assets/img/work/databroker-ops.jpg" alt="Operations dashboard with a run at 72 percent, 245,566 records per second" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Operations, mid-run: 1M synthetic rows at ~245K records/s on a laptop, with the data-flow view sized by delivered volume.</figcaption>
+    </figure>
+    <figure>
+      <a class="frame zoom" href="../assets/img/work/databroker-invoice.jpg" data-zoom data-caption="A generated invoice: seller data priced per MB, platform transport fee, processing per 1,000 records, and 18% GST."><div class="frame-bar"><i></i><i></i><i></i><span>Invoice</span></div><img src="../assets/img/work/databroker-invoice.jpg" alt="Invoice with data, transport and processing lines plus 18 percent GST" width="1400" height="943" loading="lazy"></a>
+      <figcaption>A generated invoice: data per MB, transport, processing per 1,000 records, 18% GST.</figcaption>
+    </figure>
+  </div>
+
+  <dl class="kpis">
+    <div class="kpi reveal"><dt>heap for a 2M-row, 171 MB CSV — the old engine ran out of memory at 1 GB</dt><dd>256 MB</dd></div>
+    <div class="kpi reveal"><dt>live connectors behind one plug-in interface</dt><dd>7</dd></div>
+    <div class="kpi reveal"><dt>operations and data formats — any format to any other</dt><dd>15 · 6</dd></div>
+    <div class="kpi reveal"><dt>records on a live 1M-row run (8-core laptop, shown above)</dt><dd>~245K/s</dd></div>
+  </dl>
+
+  <section class="case-section reveal" aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <div class="prose">
+      <p>Data sellers have datasets in whatever format they happen to use. Buyers need them filtered, stripped of personal data and delivered in their own format — and both sides need billing they can audit.</p>
+      <p>Done by hand, that's a one-off script per buyer, personal data copied around in plain text and invoices nobody can reproduce. DataBroker turns it into <strong>a pipeline you can draw</strong>, <strong>an engine that streams any file size</strong> and <strong>a bill computed from what was actually delivered</strong>.</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="architecture-h">
+    <h2 id="architecture-h" class="reveal">Architecture</h2>
+    <div class="diagram reveal">
+      <div class="diagram-head">
+        <span class="diagram-title">Services · database per service · REST between them</span>
+        <div class="legend"><span class="hot"><i></i>shared, framework-free modules</span></div>
+      </div>
+      <div class="lane">
+        <div class="lane-label"><b>Request path</b>everything enters via the gateway</div>
+        <div class="flow">
+          <div class="node"><span class="k">Browser</span><span class="v">Pipeline Studio</span><span class="s">drag-and-drop DAG editor</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">:8090</span><span class="v">API Gateway</span><span class="s">Spring Cloud Gateway · serves UI · never routes /internal/**</span></div>
+          <div class="arrow"></div>
+          <div class="par" style="flex-grow:2.2">
+            <div class="grid-nodes cols-2">
+              <div class="node"><span class="k">:8081 source</span><span class="v">Sellers, datasets</span><span class="s">streaming uploads, appends</span></div>
+              <div class="node"><span class="k">:8082 sink</span><span class="v">Buyers, deliveries</span><span class="s">inbox, webhooks, connectors</span></div>
+              <div class="node"><span class="k">:8083 pipeline</span><span class="v">DAGs, runs</span><span class="s">scheduler, async runs</span></div>
+              <div class="node"><span class="k">:8084 billing</span><span class="v">Metering, invoices</span><span class="s">GST, seller earnings</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane-label"><b>Inside a run</b>pipeline-service orchestrates</div>
+        <div class="flow">
+          <div class="node"><span class="k">Read</span><span class="v">Source</span><span class="s">file via REST, or a live connector</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">databroker-common</span><span class="v">Streaming engine</span><span class="s">6 formats · 15 operations · DAG checks</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">databroker-connectors</span><span class="v">7 connectors</span><span class="s">S3 · Snowflake · JDBC · Mongo · Kafka · OpenSearch · REST</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Deliver</span><span class="v">Buyer's sink</span><span class="s">inbox, webhook or their own system</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Meter</span><span class="v">Usage → billing</span><span class="s">bytes actually delivered</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram reveal" style="margin-top:16px">
+      <div class="diagram-head">
+        <span class="diagram-title">Streaming engine · flat memory on any file size</span>
+        <div class="legend"><span class="hot"><i></i>where order is restored</span></div>
+      </div>
+      <div class="flow flow-center">
+        <div class="node"><span class="k">Input</span><span class="v">File or connector</span><span class="s">never loaded whole</span></div>
+        <div class="arrow"></div>
+        <div class="node"><span class="k">Reader · 1 thread</span><span class="v">10,000-row chunks</span><span class="s">waits when workers fall behind</span></div>
+        <div class="arrow"></div>
+        <div class="par">
+          <span class="par-label">Worker pool · one per core</span>
+          <div class="node"><span class="v">Worker 1</span><span class="s">parse · filter · mask · encode</span></div>
+          <div class="node"><span class="v">Worker 2</span><span class="s">parse · filter · mask · encode</span></div>
+          <div class="node ghost"><span class="v">Worker N</span></div>
+        </div>
+        <div class="arrow"></div>
+        <div class="node hot"><span class="k">Futures queue</span><span class="v">Oldest first</span><span class="s">at most max-in-flight chunks</span></div>
+        <div class="arrow"></div>
+        <div class="node"><span class="k">Writer · 1 thread</span><span class="v">Original order</span><span class="s">to the buyer's sink</span></div>
+      </div>
+      <div class="diagram-notes">
+        <div class="diagram-note"><b>Back-pressure by construction</b>At most max-in-flight chunks (2 × threads by default) exist at once. If workers fall behind, the reader simply waits.</div>
+        <div class="diagram-note"><b>Operations that need every row</b>SORT sorts chunks in parallel, spills them to disk and k-way merges with a priority queue; AGGREGATE merges per-chunk partials (map-reduce); LIMIT stops reading early.</div>
+        <div class="diagram-note"><b>Measured</b>2M rows, 171 MB, 256 MB heap. On a 2-core machine, two workers cut the run from 11.6 s to 9.3 s; beyond that, the single CSV reader (~150 MB/s) is the limit.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="built">
+    <h2 id="built" class="reveal">What I built</h2>
+    <div class="built">
+      <div class="built-item reveal"><h3><span>01</span>Five services, one gateway</h3><p>Source, sink, pipeline and billing services behind Spring Cloud Gateway, which also serves the Pipeline Studio. Each service owns its database; the whole stack starts with one Docker Compose command.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A framework-free engine</h3><p>Pure Java + Jackson in a shared module: a DataFrame model, 6 formats (CSV, TSV, PSV, JSON, NDJSON and XXE-hardened XML) and 15 operations from one registry. Adding an operation is one <code>register(...)</code> call — the Studio palette and forms generate themselves.</p></div>
+      <div class="built-item reveal"><h3><span>03</span>DAG validation and dry runs</h3><p>One input per node, fan-out allowed, cycles rejected by topological sort. Preview runs the first 1,000 records through every node and shows counts, samples, the exact output and the estimated charge.</p></div>
+      <div class="built-item reveal"><h3><span>04</span>A streaming re-engineering</h3><p>The original in-memory engine ran out of memory at 1 GB of heap. The streaming version pushes chunks through a worker pool with bounded memory and order-preserving output. Runs are asynchronous (<code>202 Accepted</code>) with live records/s and MB/s.</p></div>
+      <div class="built-item reveal"><h3><span>05</span>Seven live connectors</h3><p>S3 (hand-written SigV4, parallel multipart upload), Snowflake, PostgreSQL/MySQL, MongoDB, Kafka, Elasticsearch/OpenSearch and REST — loaded through Java's ServiceLoader, so a missing driver disables just that one connector.</p></div>
+      <div class="built-item reveal"><h3><span>06</span>Usage-based billing</h3><p>BigDecimal metering of bytes actually delivered: the seller's price per MB, a platform transport fee, processing per 1,000 records, 18% GST and an 80% seller revenue share, rolled into numbered invoices with a printable view.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="decisions">
+    <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
+    <p class="lede reveal">Concurrency, money and security — the three places where a data platform quietly goes wrong.</p>
+    <div class="decisions">
+      <details class="decision reveal" open>
+        <summary><span class="q">Q1</span><span class="t">How does memory stay flat on any file size — without scrambling the output?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>The reader only tops up the pool while fewer than <code>maxInFlight</code> chunks are in progress, so memory is bounded by design and back-pressure is just the reader waiting. Workers finish in any order, but results are drained from a queue of futures <strong>oldest first</strong>, so the writer sees chunks in the order they were read — no global sort, no reordering buffer.</p>
+          <div class="code"><div class="code-head"><span>StreamingEngine.java · ParallelStage.next()</span><span>Java</span></div><pre><code><span class="c">// Keep the pool busy: top up the queue (this is where reading overlaps with processing).</span>
+<span class="k">while</span> (!upstreamDone &amp;&amp; inFlight.size() &lt; settings.maxInFlight()) {
+    Piece p = upstream.next();
+    <span class="k">if</span> (p == <span class="k">null</span>) { upstreamDone = <span class="k">true</span>; <span class="k">break</span>; }
+    inFlight.addLast(workers.submit(() -&gt; <span class="f">work</span>(p)));
+}
+<span class="c">// Hand results on in the order the chunks were read: oldest future first.</span>
+Future&lt;Piece&gt; oldest = inFlight.pollFirst();
+<span class="k">return</span> oldest == <span class="k">null</span> ? <span class="k">null</span> : <span class="f">await</span>(oldest);</code></pre></div>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q2</span><span class="t">Why bill on delivered bytes — and how do you avoid billing twice?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Metering happens at the sink, after filtering and format conversion: a buyer who filters a 1 GB dataset down to 10 MB pays for 10 MB of data, plus processing on the records read. All amounts are <code>BigDecimal</code> with explicit rounding.</p>
+          <p>Scheduled “streamline” runs re-run a pipeline only when a source dataset's version has changed. Kafka offsets are committed only after delivery, so each run gets just the new messages, and OpenSearch writes can use an id field so re-runs are idempotent.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q3</span><span class="t">Why a hand-written AWS Signature V4 signer?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>The S3 connector runs on the JDK's <code>HttpClient</code> with no AWS SDK, which keeps the connector module small and lets it talk to any S3-compatible store (MinIO, R2). Signing requests is about one class of code; its correctness is pinned by a unit test that reproduces the signature from AWS's own documentation, so a refactor can't silently break it. Uploads use parallel multipart: 8 MB parts, four in flight.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q4</span><span class="t">How are connector credentials protected?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Connection settings are encrypted with <strong>AES-256-GCM</strong> before they're stored and masked in every API response. Decrypted settings travel only over <code>/internal/**</code> endpoints, which the gateway never routes, so nothing outside the service network can request them. Data itself is streamed from the seller's system to the buyer's and never stored on the platform.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q5</span><span class="t">Why database-per-service for an MVP?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>It keeps ownership honest: billing can't “just read” the pipeline tables, so every dependency is an explicit REST contract I can test, version and later move to events. The cost is that cross-service reports need APIs instead of joins — which is the right pressure for the operations dashboard to be built on real endpoints.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q6</span><span class="t">What would change before production?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>OAuth2/JWT at the gateway with seller and buyer roles; Resilience4j retries and circuit breakers on inter-service calls; outbox-pattern usage events into billing instead of synchronous REST; PostgreSQL with Flyway instead of H2; a KMS-managed key; and an egress allow-list for connection tests to block SSRF.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="next">
+    <h2 id="next">What I'd do next</h2>
+    <ul class="next-list">
+      <li><b>Tenancy and auth</b>OAuth2/JWT at the gateway, seller and buyer roles, per-user data isolation.</li>
+      <li><b>Event-driven billing</b>Kafka topics per dataset and outbox-pattern usage events, for incremental delivery instead of snapshots.</li>
+      <li><b>More formats and joins</b>Parquet and Avro, plus multi-input nodes for joins.</li>
+      <li><b>Beyond one machine</b>Presigned multipart uploads straight to object storage, partitioned work across nodes, or compiling the DAG to Spark or Flink.</li>
+    </ul>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <ul class="chips"><li>Java 17</li><li>Spring Boot 3.3</li><li>Spring Cloud Gateway</li><li>Spring Data JPA</li><li>H2</li><li>Jackson</li><li>Docker Compose</li><li>AWS S3 · SigV4</li><li>Snowflake</li><li>PostgreSQL / MySQL</li><li>MongoDB</li><li>Kafka</li><li>Elasticsearch / OpenSearch</li><li>AES-256-GCM</li><li>JUnit 5</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="More case studies">
+    <a href="aspirant-dna.html"><span class="k">← Previous</span><span class="v">Aspirant DNA</span></a>
+    <a href="ednuvo.html"><span class="k">Next case study →</span><span class="v">EdNuvo</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Avinash Kumar · <a href="mailto:avinash10418@gmail.com">avinash10418@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/avinash-kumar-1901b5205" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/avinashmth898" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <figure><figcaption></figcaption></figure>
+</div>
+</body>
+</html>

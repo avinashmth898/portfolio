@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdNuvo — School management on Spring Boot &amp; React · Avinash Kumar</title>
+<meta name="description" content="Case study: a school management suite (exams, fees, students, teachers) on Spring Boot and React, deployed for four schools — fee ledgers, gapless receipts, device-bound JWT security, signed licences and one-person ops on Oracle Cloud.">
+<link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/ednuvo.html">
+<meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EdNuvo — school management on Spring Boot & React">
+<meta property="og:description" content="Deployed for four schools: fee ledgers, gapless receipts, device-bound JWT security, signed licences and health-gated deploys.">
+<meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../index.html#work" class="is-active">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-sm nav-resume" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Résumé</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#approach">Approach</a>
+  <a href="../index.html#experience">Experience</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="btn btn-primary" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Download résumé</a>
+</div>
+
+<main id="main" class="wrap">
+  <a class="crumb" href="../index.html#work"><svg><use href="#i-arrow-left"/></svg>All work</a>
+
+  <header class="case-hero">
+    <div class="tags"><span class="tag tag-accent">Case study · Full-stack</span><span class="tag">Spring Boot · React</span><span class="tag tag-ok">Deployed for 4 schools</span></div>
+    <h1>EdNuvo</h1>
+    <p class="case-tagline">A school management suite — exams, fees, students and teachers — built to be safe with money and cheap to run, deployed for four schools on a free-tier cloud server.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Role</dt><dd>Sole engineer — product, backend, frontend, ops</dd></div>
+      <div class="fact"><dt>When</dt><dd>2026</dd></div>
+      <div class="fact"><dt>In use</dt><dd>4 schools · 1,500+ users</dd></div>
+      <div class="fact"><dt>Code</dt><dd><a href="https://github.com/avinashmth898/school_crm_updated_frontend" target="_blank" rel="noopener">Frontend ↗</a> · backend private</dd></div>
+    </dl>
+  </header>
+
+  <figure class="case-visual reveal">
+    <a class="frame zoom" href="../assets/img/work/ednuvo-dashboard.jpg" data-zoom data-caption="EdNuvo dashboard (demo school with generated data): enrolment, staff, today's collection, defaulters and recent fee activity.">
+      <div class="frame-bar"><i></i><i></i><i></i><span>EdNuvo · Dashboard</span></div>
+      <img src="../assets/img/work/ednuvo-dashboard.jpg" alt="EdNuvo dashboard showing 220 students, 20 teaching staff, fees collected today and 110 defaulters" width="1600" height="1000">
+    </a>
+    <figcaption class="shot-caption">Screens are from a local demo instance with generated, fictional data — real schools' data never leaves their servers.</figcaption>
+  </figure>
+  <div class="gallery reveal">
+    <figure>
+      <a class="frame zoom" href="../assets/img/work/ednuvo-fee-statement.jpg" data-zoom data-caption="Fee ledger and payment statement: month-wise tuition, transport and annual charges with receipts for every payment."><div class="frame-bar"><i></i><i></i><i></i><span>Fee statement</span></div><img src="../assets/img/work/ednuvo-fee-statement.jpg" alt="Month-wise fee ledger with totals, paid amounts, status and receipt links" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Month-wise fee ledger with a receipt behind every payment.</figcaption>
+    </figure>
+    <figure>
+      <a class="frame zoom" href="../assets/img/work/ednuvo-command-centre.jpg" data-zoom data-caption="Command Centre: fee and charge setup, school profile, subjects, exams, marks entry, grading scale, report cards, admit cards and usage analytics."><div class="frame-bar"><i></i><i></i><i></i><span>Command Centre</span></div><img src="../assets/img/work/ednuvo-command-centre.jpg" alt="Command Centre with fee setup, exams, marks entry, grading, report and admit cards" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Admin setup: fees, subjects, exams, grading, report and admit cards.</figcaption>
+    </figure>
+    <figure>
+      <a class="frame zoom" href="../assets/img/work/ednuvo-license.jpg" data-zoom data-caption="Licence status: trial days left, installation ID and a date check against internet time that never moves backward."><div class="frame-bar"><i></i><i></i><i></i><span>Licence</span></div><img src="../assets/img/work/ednuvo-license.jpg" alt="Licence page showing trial status, device ID, app version and confirmed date" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Signed licences, with a clock that can't be rolled back.</figcaption>
+    </figure>
+  </div>
+
+  <dl class="kpis">
+    <div class="kpi reveal"><dt>1,500+ users, each school on its own isolated stack</dt><dd>4 schools</dd></div>
+    <div class="kpi reveal"><dt>automated tests across 26 service test classes</dt><dd>165</dd></div>
+    <div class="kpi reveal"><dt>lines of code — 15K Java, 11.6K React</dt><dd>~26K</dd></div>
+    <div class="kpi reveal"><dt>UI languages, including Hindi, Tamil, Telugu and Bengali</dt><dd>13</dd></div>
+  </dl>
+
+  <section class="case-section reveal" aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <div class="prose">
+      <p>Small schools run admissions, fees and exams on registers and spreadsheets: receipts get duplicated, dues are tracked from memory and report cards take days. Commercial ERPs are expensive and assume an IT team.</p>
+      <p>EdNuvo had to be <strong>safe with money</strong>, <strong>cheap to host</strong> — a free-tier VM shared by several schools — and <strong>usable by office staff on day one</strong>, in their own language.</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="architecture-h">
+    <h2 id="architecture-h" class="reveal">Architecture &amp; operations</h2>
+    <div class="diagram reveal">
+      <div class="diagram-head">
+        <span class="diagram-title">Deployment, releases and the path of every request</span>
+        <div class="legend"><span class="hot"><i></i>safety gate</span><span class="warn"><i></i>restricted mode</span></div>
+      </div>
+      <div class="boundary">
+        <span class="boundary-label">Oracle Cloud · Always Free VM · Docker Compose</span>
+        <div class="lane">
+          <div class="lane-label"><b>Serving</b>one stack per school</div>
+          <div class="flow flow-center">
+            <div class="node"><span class="k">Router</span><span class="v">Nginx + TLS</span><span class="s">Let's Encrypt, auto-renewed</span></div>
+            <div class="arrow"></div>
+            <div class="par" style="flex-grow:2.4">
+              <div class="grid-nodes cols-3">
+                <div class="stack-box"><div class="stack-box-title"><span>school-a</span><span>:8081</span></div><div class="node"><span class="v">Nginx + React</span></div><div class="node"><span class="v">Spring Boot API</span></div><div class="node"><span class="v">MySQL 8 + uploads</span></div></div>
+                <div class="stack-box"><div class="stack-box-title"><span>school-b</span><span>:8082</span></div><div class="node"><span class="v">Nginx + React</span></div><div class="node"><span class="v">Spring Boot API</span></div><div class="node"><span class="v">MySQL 8 + uploads</span></div></div>
+                <div class="stack-box"><div class="stack-box-title"><span>school-n</span><span>…</span></div><div class="node ghost"><span class="v">own DB, volumes</span></div><div class="node ghost"><span class="v">own credentials</span></div><div class="node ghost"><span class="v">own backups</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-label"><b>Releasing</b>push or tag a version</div>
+          <div class="flow">
+            <div class="node"><span class="k">Trigger</span><span class="v">git push / v* tag</span></div>
+            <div class="arrow"></div>
+            <div class="node"><span class="k">CI</span><span class="v">GitHub Actions</span><span class="s">SSH to the VM</span></div>
+            <div class="arrow"></div>
+            <div class="node hot"><span class="k">upgrade.sh</span><span class="v">Back up first</span><span class="s">database + uploads</span></div>
+            <div class="arrow"></div>
+            <div class="node"><span class="k">Rebuild</span><span class="v">One service</span><span class="s">others keep running</span></div>
+            <div class="arrow"></div>
+            <div class="node hot"><span class="k">Verify</span><span class="v">/actuator/health</span><span class="s">up to 60 s, else roll back</span></div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-label"><b>Every request</b>Spring Security chain</div>
+          <div class="flow">
+            <div class="node hot"><span class="k">JWT filter</span><span class="v">User &amp; device enabled?</span><span class="s">checked per request</span></div>
+            <div class="arrow"></div>
+            <div class="node"><span class="k">RBAC</span><span class="v">Admin · Staff · Teacher</span><span class="s">unlisted paths: admin-only</span></div>
+            <div class="arrow"></div>
+            <div class="node warn"><span class="k">Licence filter</span><span class="v">Read-only after grace</span><span class="s">writes → HTTP 402</span></div>
+            <div class="arrow"></div>
+            <div class="node"><span class="k">App</span><span class="v">Controller → JPA</span><span class="s">DTO validation</span></div>
+            <div class="arrow"></div>
+            <div class="node"><span class="k">Money</span><span class="v">Fee audit log</span><span class="s">append-only</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="diagram-notes">
+        <div class="diagram-note"><b>Isolation by instance</b>Each school gets its own containers, database, volumes and generated credentials — a missing WHERE clause can't leak data across schools.</div>
+        <div class="diagram-note"><b>Backups you can restore</b>Nightly archives of the database and uploads with 30-day retention, a confirm-first restore script, and per-school export and import.</div>
+        <div class="diagram-note"><b>Deploys a person can trust</b>Every upgrade backs up first, rebuilds only the named service and polls health; the runbook rolls back both data and code.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="built">
+    <h2 id="built" class="reveal">What I built</h2>
+    <div class="built">
+      <div class="built-item reveal"><h3><span>01</span>Four systems in one app</h3><p>Exam (exams, marks entry, grade bands, report and admit cards), Fee (charges, payments, refunds, defaulters, finance reports), Student (admission, search, promotion, documents) and Teacher (registration, directory, attendance) — with a ⌘K command palette and 13 UI languages.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A fee engine that behaves like accounting</h3><p>Month-wise ledgers across the session with tuition, transport and annual charges; dues cleared oldest-first; a late fine applied automatically after the 10th; partial payments, refunds, gapless receipts and an append-only audit log.</p></div>
+      <div class="built-item reveal"><h3><span>03</span>Security that's actually enforced</h3><p>Spring Security role checks on every route group, with unlisted paths defaulting to admin-only; JWT sessions bound to approved devices; five failed logins lock an account for 15 minutes; CORS allow-list; uploads verified by magic bytes, not Content-Type.</p></div>
+      <div class="built-item reveal"><h3><span>04</span>Signed licensing</h3><p>Ed25519-signed licence files bound to one installation. A 30-day trial, a 20-day grace period, then read-only mode — writes return HTTP 402 but nothing is hidden. Dates come from internet time with a confirmed date that never moves backward.</p></div>
+      <div class="built-item reveal"><h3><span>05</span>Ops for a team of one</h3><p>Docker Compose (Nginx + React, Spring Boot, MySQL) on Oracle Cloud's Always Free tier, a script that spins up an isolated stack for a new school, Let's Encrypt renewal, nightly backups and school export/import.</p></div>
+      <div class="built-item reveal"><h3><span>06</span>Tests and guardrails</h3><p>165 tests across 26 service test classes — fees, refunds, receipts, ledgers, report cards, auth, licensing, backups — plus DTO validation and a global exception handler with consistent error bodies.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="decisions">
+    <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
+    <p class="lede reveal">The trade-offs of running real schools' money and data on one engineer and one free server.</p>
+    <div class="decisions">
+      <details class="decision reveal" open>
+        <summary><span class="q">Q1</span><span class="t">How do two cashiers never get the same receipt number?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Receipts are sequential and gapless per prefix and year (<code>PREFIX/2026/000123</code>), not timestamps or random IDs. The counter row is read with a <strong>pessimistic write lock</strong> inside the payment transaction, so a second request at the same instant waits for the first to commit. A JVM-level <code>synchronized</code> is a second guard in case the database lock is ever misconfigured.</p>
+          <div class="code"><div class="code-head"><span>ReceiptNumberService.java</span><span>Java</span></div><pre><code><span class="k">@Transactional</span>
+<span class="k">public synchronized</span> String <span class="f">nextReceiptNumber</span>(String prefix) {
+    <span class="k">int</span> year = LocalDate.now().getYear();
+    String key = prefix + <span class="s">"-"</span> + year;
+
+    ReceiptCounter counter = em.find(ReceiptCounter.<span class="k">class</span>, key, LockModeType.PESSIMISTIC_WRITE);
+    <span class="k">if</span> (counter == <span class="k">null</span>) {
+        counter = <span class="k">new</span> ReceiptCounter();
+        counter.setCounterKey(key);
+        counter.setSeqValue(<span class="n">0L</span>);
+    }
+    <span class="k">long</span> next = counter.getSeqValue() + <span class="n">1</span>;
+    counter.setSeqValue(next);
+    em.merge(counter);
+    em.flush();
+
+    <span class="k">return</span> prefix + <span class="s">"/"</span> + year + <span class="s">"/"</span> + String.format(<span class="s">"%06d"</span>, next);
+}</code></pre></div>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q2</span><span class="t">Why isolate schools by instance instead of a tenant_id column?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>With separate databases, a forgotten <code>WHERE school_id = ?</code> can't leak one school's students or fees to another, and backups, restores and upgrades happen per school. The cost is memory: each school runs its own containers. On a 2-OCPU / 12 GB free-tier VM that comfortably fits a handful of small schools, and <code>docker stats</code> tells me when it won't.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q3</span><span class="t">Why re-check the user and device on every request?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Because revoking access should take effect now, not when a token expires. If an admin disables a departed staff member or a lost phone, the very next request is rejected. The price is one indexed lookup per request, which is negligible next to the risk of a stolen session in a fee office. New devices are registered for approval instead of being trusted on first login.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q4</span><span class="t">Why no Flyway migrations — yet?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Deliberately. Almost every change so far added columns or tables, which Hibernate's <code>ddl-auto=update</code> handles; the rare rename or drop is scripted as a one-off step in the upgrade script under a version check. Introducing Flyway properly means generating a baseline from a real database that already holds live fee data — I'd rather do that from production than guess a baseline schema.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q5</span><span class="t">What happens when a licence expires?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>The school drops to read-only, not locked out. Staff can still view and print everything; only writes return HTTP 402 until a renewed licence is uploaded. The licence and login endpoints always stay reachable so the admin can see why and fix it. Locking a school out of its own fee records would be the wrong failure mode.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q6</span><span class="t">How do you deploy safely as one person?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Every upgrade — from GitHub Actions or by hand — takes a backup first, rebuilds only the service being upgraded and polls <code>/actuator/health</code> for up to a minute. If it never turns healthy, the runbook rolls back both the data (restore script) and the code (previous tag). Login lockout and device locks are in-process today because each school runs one backend; behind a load balancer they'd move to the database.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="next">
+    <h2 id="next">What I'd do next</h2>
+    <ul class="next-list">
+      <li><b>Flyway from a real baseline</b>Generate the baseline from a production schema, then version every change.</li>
+      <li><b>Online fee payment</b>A UPI gateway, with the same receipt and audit guarantees as cash.</li>
+      <li><b>Fee reminders</b>A notification service for upcoming and overdue fees, driven by the ledger that already knows every due date.</li>
+      <li><b>Report exports</b>Excel and PDF exports of collection, defaulter and class-wise reports for school management.</li>
+    </ul>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <ul class="chips"><li>Java 17</li><li>Spring Boot 3.2</li><li>Spring Security · JWT</li><li>Spring Data JPA · Hibernate</li><li>MySQL 8</li><li>React 18</li><li>Vite</li><li>React Router</li><li>Nginx</li><li>Docker Compose</li><li>GitHub Actions</li><li>Oracle Cloud</li><li>Let's Encrypt</li><li>Ed25519</li><li>JUnit 5 · Mockito</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="More case studies">
+    <a href="databroker.html"><span class="k">← Previous</span><span class="v">DataBroker</span></a>
+    <a href="../index.html#contact"><span class="k">Get in touch →</span><span class="v">Contact</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Avinash Kumar · <a href="mailto:avinash10418@gmail.com">avinash10418@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/avinash-kumar-1901b5205" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/avinashmth898" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <figure><figcaption></figcaption></figure>
+</div>
+</body>
+</html>

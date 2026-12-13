@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspirant DNA — Multi-agent LLM exam prep with OCR · Avinash Kumar</title>
+<meta name="description" content="Case study: an AI exam-prep app for UPSC aspirants — handwritten-answer evaluation with OCR and rubric scoring, adaptive diagnosis, and a multi-agent question pipeline where Claude and Gemini review every question blind.">
+<link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/aspirant-dna.html">
+<meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aspirant DNA — multi-agent LLM exam prep with OCR">
+<meta property="og:description" content="Handwritten-answer evaluation, adaptive diagnosis and a question bank that two AI vendors must agree on before anything goes live.">
+<meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../index.html#work" class="is-active">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-sm nav-resume" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Résumé</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#approach">Approach</a>
+  <a href="../index.html#experience">Experience</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="btn btn-primary" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Download résumé</a>
+</div>
+
+<main id="main" class="wrap">
+  <a class="crumb" href="../index.html#work"><svg><use href="#i-arrow-left"/></svg>All work</a>
+
+  <header class="case-hero">
+    <div class="tags"><span class="tag tag-accent">Case study · Multi-agent LLM · OCR</span><span class="tag">Node.js · PWA</span><span class="tag tag-ok">Own product</span></div>
+    <h1>Aspirant DNA</h1>
+    <p class="case-tagline">An exam-prep app that reads handwritten answers, diagnoses why a student loses marks, and grows a question bank that two AI vendors must agree on before anything goes live.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Role</dt><dd>Founder · sole engineer</dd></div>
+      <div class="fact"><dt>When</dt><dd>November 2026</dd></div>
+      <div class="fact"><dt>Platform</dt><dd>Installable PWA + Node.js pipeline</dd></div>
+      <div class="fact"><dt>Code</dt><dd><span class="private"><svg><use href="#i-lock"/></svg>Private · own product</span></dd></div>
+    </dl>
+  </header>
+
+  <div class="phone-row reveal">
+    <figure style="margin:0">
+      <a class="phone zoom" href="../assets/img/work/aspirant-evaluate.jpg" data-zoom data-caption="Evaluate: photograph a handwritten essay or GS answer. This local build has no evaluation model connected, and the app says so instead of faking marks."><img src="../assets/img/work/aspirant-evaluate.jpg" alt="Evaluate tab: choose essay, 10-mark or 15-mark GS answer" width="600" height="1300" loading="lazy"></a>
+      <figcaption>Evaluate a handwritten answer</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <a class="phone zoom" href="../assets/img/work/aspirant-progress.jpg" data-zoom data-caption="Diagnosis: each micro-topic gets a root cause — strength, speed bottleneck or blind spot — with the misconception behind it."><img src="../assets/img/work/aspirant-progress.jpg" alt="Micro-topic profile with strength, speed bottleneck and blind spot labels" width="600" height="1300" loading="lazy"></a>
+      <figcaption>Diagnosis with root causes</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <a class="phone zoom" href="../assets/img/work/aspirant-today.jpg" data-zoom data-caption="Today's plan: built from the diagnosis and sized to the student's real study time."><img src="../assets/img/work/aspirant-today.jpg" alt="Today's plan with misconception fixes, targeted practice and reading" width="600" height="1300" loading="lazy"></a>
+      <figcaption>A daily plan from the diagnosis</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <a class="phone zoom" href="../assets/img/work/aspirant-practice.jpg" data-zoom data-caption="Practice: subjects, past-year papers, Quick 10 and timed mocks with UPSC negative marking."><img src="../assets/img/work/aspirant-practice.jpg" alt="Practice tab with subjects, past-year papers, Quick 10 and timed mock" width="600" height="1300" loading="lazy"></a>
+      <figcaption>Practice from the verified bank</figcaption>
+    </figure>
+  </div>
+
+  <dl class="kpis">
+    <div class="kpi reveal"><dt>questions across 15 micro-topics, each reviewed by two models</dt><dd>120</dd></div>
+    <div class="kpi reveal"><dt>confidence from both blind reviewers — and both must match the key</dt><dd>≥ 0.7</dd></div>
+    <div class="kpi reveal"><dt>adaptive diagnosis funnel, then a 2-minute self-report</dt><dd>30 → 20 → 10</dd></div>
+    <div class="kpi reveal"><dt>past-paper question formats extracted verbatim</dt><dd>6</dd></div>
+  </dl>
+
+  <section class="case-section reveal" aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <div class="prose">
+      <p>UPSC aspirants write hundreds of practice answers that nobody grades, and practise from question banks nobody has verified — an AI-generated question with a wrong key teaches a wrong fact with full confidence.</p>
+      <p>I wanted three things: <strong>evaluation of handwritten answers</strong> the way an examiner reads them; a <strong>diagnosis that says why</strong> a student loses marks, not just how many; and a <strong>question bank that grows on its own</strong> without letting a single unverified question through.</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="architecture-h">
+    <h2 id="architecture-h" class="reveal">How it works</h2>
+    <div class="diagram reveal">
+      <div class="diagram-head">
+        <span class="diagram-title">Three pipelines · question bank, calibration, answer evaluation</span>
+        <div class="legend"><span class="hot"><i></i>gate</span><span class="warn"><i></i>pulled from use</span></div>
+      </div>
+      <div class="lane">
+        <div class="lane-label"><b>Grow the bank</b>unattended, nightly via cron</div>
+        <div class="flow">
+          <div class="node"><span class="k">Inbox</span><span class="v">Papers · notes</span><span class="s">PDFs, scans, articles</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Generator agent</span><span class="v">Drafts per topic</span><span class="s">5 roles incl. misconception traps</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Code checks</span><span class="v">Shape &amp; dupes</span><span class="s">4 distinct options, one answer</span></div>
+          <div class="arrow"></div>
+          <div class="par">
+            <div class="node"><span class="k">Judge A</span><span class="v">Claude</span><span class="s">solves it blind</span></div>
+            <div class="node"><span class="k">Judge B</span><span class="v">Gemini</span><span class="s">solves it blind</span></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">Gate</span><span class="v">Both match key</span><span class="s">confidence ≥ 0.7, no blocking issue</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Question bank</span><span class="v">Live in the app</span><span class="s">on next load</span></div>
+        </div>
+      </div>
+      <div class="branch"><span class="tick">↳</span><span><b>Quarantine</b> — anything that fails a check or the gate leaves the pipeline with its reasons (“reviewers chose 1/2, key says 0”, “low reviewer confidence”, “issues: ambiguous”). Every run writes a report of coverage and quarantine reasons.</span></div>
+      <div class="lane">
+        <div class="lane-label"><b>Learn from students</b>after 20+ answers</div>
+        <div class="flow">
+          <div class="node"><span class="k">Exported answers</span><span class="v">Real results</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Calibrate</span><span class="v">Re-rate difficulty</span><span class="s">from how students actually did</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">Discrimination check</span><span class="v">Strong miss it more than weak?</span></div>
+          <div class="arrow"></div>
+          <div class="node warn"><span class="k">Auto-pause</span><span class="v">Likely wrong key</span><span class="s">or ambiguous wording</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane-label"><b>Evaluate an answer</b>essay or GS, handwritten</div>
+        <div class="flow">
+          <div class="node"><span class="k">Photo</span><span class="v">Answer pages</span><span class="s">camera or gallery</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">OCR</span><span class="v">Chandra OCR 2</span><span class="s">Tesseract.js fallback (en / hi)</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Student</span><span class="v">Fixes transcript</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">LLM scoring</span><span class="v">Rubric, per criterion</span><span class="s">through a local key proxy</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Result</span><span class="v">Marks + feedback</span><span class="s">line comments, model outline</span></div>
+        </div>
+      </div>
+      <div class="branch"><span class="tick">↳</span><span><b>Model unreachable?</b> The phone runs basic checks — length, directive word, structure, coverage, evidence — and labels them “checks, not marks”.</span></div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="built">
+    <h2 id="built" class="reveal">What I built</h2>
+    <div class="built">
+      <div class="built-item reveal"><h3><span>01</span>A multi-agent question pipeline</h3><p>Node.js 18 with zero dependencies: ingest → generate → check → blind review → decide → report. It's built to run unattended every night and writes a report of coverage, quarantine reasons and AI usage.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A generator agent with roles</h3><p>Questions per micro-topic in five roles: core, a timed/untimed pair testing the same skill, a prerequisite, and a misconception trap whose wrong options come from a catalogue of known misconceptions.</p></div>
+      <div class="built-item reveal"><h3><span>03</span>Blind LLM-as-judge review</h3><p>Claude and Gemini solve every draft without seeing the key, using different personas — subject teacher and strict examiner. A question goes live only if both match the key, confidently, with no blocking issue.</p></div>
+      <div class="built-item reveal"><h3><span>04</span>Handwritten answer evaluation</h3><p>Chandra OCR 2 transcribes essays and long answers (Tesseract.js in English and Hindi on the phone as a fallback); an LLM scores them against a rubric and returns marks per criterion, strengths, missing points, line-level comments and a model outline over a versioned JSON contract.</p></div>
+      <div class="built-item reveal"><h3><span>05</span>Adaptive diagnosis</h3><p>Broad check (30), focus on the two weakest subjects (20), pinpoint the three weakest micro-topics (10), then a short self-report. Each weak topic gets a root cause — foundation gap, misconception, time pressure, slow, careless or not learned yet — and a daily plan sized to real study hours.</p></div>
+      <div class="built-item reveal"><h3><span>06</span>An installable, offline-first PWA</h3><p>A service worker keeps the app and question bank usable offline. Notes are photographed, OCR'd, exported to Word and read aloud with Hindi voice switching; every wrong answer resurfaces until it's answered correctly.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="decisions">
+    <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
+    <p class="lede reveal">Most of the interesting engineering here is about trust: when to believe a model, and what to do when you can't.</p>
+    <div class="decisions">
+      <details class="decision reveal" open>
+        <summary><span class="q">Q1</span><span class="t">Why two different vendors as reviewers?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>A model reviewing its own output tends to agree with itself. Two models from different companies are far less likely to make the same mistake, so their agreement means more. With only one API key the pipeline still runs — the same model reviews twice under different personas — but the run report says it's the weaker mode.</p>
+          <div class="code"><div class="code-head"><span>pipeline/run.mjs · decide step, simplified</span><span>JavaScript</span></div><pre><code><span class="c">// A draft goes live only if both blind reviewers back the key.</span>
+<span class="k">const</span> a = res[d._k]?.A, b = res[d._k]?.B, reasons = [];
+<span class="k">if</span> (!a || !b) reasons.push(<span class="s">"a reviewer did not answer"</span>);
+<span class="k">else</span> {
+  <span class="k">if</span> (a.answer !== d.answer || b.answer !== d.answer)
+    reasons.push(<span class="s">`reviewers chose ${a.answer}/${b.answer}, key says ${d.answer}`</span>);
+  <span class="k">if</span> (Math.min(a.confidence, b.confidence) &lt; <span class="n">0.7</span>) reasons.push(<span class="s">"low reviewer confidence"</span>);
+  <span class="k">const</span> blocking = [...a.issues, ...b.issues].filter((x) =&gt; BLOCKING.includes(x));
+  <span class="k">if</span> (blocking.length) reasons.push(<span class="s">"issues: "</span> + [...<span class="k">new</span> Set(blocking)].join(<span class="s">", "</span>));
+}
+<span class="k">if</span> (reasons.length) quarantine.push({ ...record, reasons, stage: <span class="s">"review"</span> });
+<span class="k">else</span> <span class="f">addToBank</span>(qfile, record, micro);</code></pre></div>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q2</span><span class="t">Why quarantine bad questions instead of auto-fixing them?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>An auto-fixed question is a brand-new, unreviewed question. Quarantine keeps the evidence — which reviewer chose what, at what confidence, with which issues — and the run report aggregates the reasons, so I fix the generator's instructions instead of patching outputs one by one.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q3</span><span class="t">How do you limit hallucination?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>By controlling where facts can come from. Generated questions are restricted to stable, well-established facts — no current affairs, no figures that change yearly, nothing after 2024 — and current-affairs items come only from dated sources. Past papers are extracted verbatim and the official key always wins; when both reviewers disagree with it, students see “disputed” rather than a silent override. The blind reviewers are the second line of defence, not the first.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q4</span><span class="t">How do you catch a bad question after it's live?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Item discrimination, the classic test-design check. Once a question has 20+ answers, its difficulty is re-rated from real results — and if students who do well overall miss it <em>more</em> often than students who struggle, the question is probably wrong, not the students. Those are paused automatically.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q5</span><span class="t">What does the app do when the AI is unavailable?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>It says so. If the evaluation model doesn't answer, the phone runs basic checks — length, directive word, structure, coverage, evidence — and labels them “checks, not marks”. Showing a made-up score would quietly destroy trust in the real ones. The same applies to OCR: if the OCR server is down, the on-device reader takes over and the student checks the text.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q6</span><span class="t">Where do the API keys live?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Never on the phone. A small local server proxies evaluation and OCR requests, adds the bearer key on the way out, re-reads its configuration on every request so changes apply without a restart, and refuses to serve the pipeline and tools folders or any hidden file.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="next">
+    <h2 id="next">What I'd do next</h2>
+    <ul class="next-list">
+      <li><b>Accounts and a hosted AI backend</b>Move model calls behind an authenticated server before a public launch — no client keys, and per-user cost control.</li>
+      <li><b>Real percentiles</b>Replace the demo readiness formula with distributions from real attempts once there's enough data.</li>
+      <li><b>The full past-paper archive</b>Import the 2006–2025 official papers through the same verbatim-extraction and blind-review path.</li>
+      <li><b>Notes that teach back</b>Summaries, quizzes and flashcards generated from a student's own notes — switched off for this phase on purpose.</li>
+    </ul>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <ul class="chips"><li>Node.js 18</li><li>Anthropic Claude API</li><li>Google Gemini API</li><li>LLM-as-judge</li><li>Chandra OCR 2</li><li>Tesseract.js (English / Hindi)</li><li>Progressive Web App</li><li>Service worker</li><li>JavaScript</li><li>Python (local proxy)</li><li>Web Speech API</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="More case studies">
+    <a href="legal-doc-finder.html"><span class="k">← Previous</span><span class="v">Legal Doc Finder</span></a>
+    <a href="databroker.html"><span class="k">Next case study →</span><span class="v">DataBroker</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Avinash Kumar · <a href="mailto:avinash10418@gmail.com">avinash10418@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/avinash-kumar-1901b5205" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/avinashmth898" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <figure><figcaption></figcaption></figure>
+</div>
+</body>
+</html>

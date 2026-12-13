@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Doc Finder — Hybrid RAG for legal case files · Avinash Kumar</title>
+<meta name="description" content="Case study: an on-premises hybrid RAG search engine for a law firm — Apache Tika ingestion, BM25 + vector search fused with Reciprocal Rank Fusion, reranking and page-level citations from a local LLM.">
+<link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/legal-doc-finder.html">
+<meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Legal Doc Finder — hybrid RAG search for legal case files">
+<meta property="og:description" content="On-premises RAG for a law firm: hybrid BM25 + vector retrieval, RRF, reranking and page-level citations from a local LLM.">
+<meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  })();
+</script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../index.html#work" class="is-active">Work</a>
+      <a href="../index.html#approach">Approach</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-sm nav-resume" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Résumé</a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html#work">Work</a>
+  <a href="../index.html#approach">Approach</a>
+  <a href="../index.html#experience">Experience</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="../index.html#about">About</a>
+  <a href="../index.html#contact">Contact</a>
+  <a class="btn btn-primary" href="../assets/Avinash_Kumar_Resume.pdf" download><svg><use href="#i-download"/></svg>Download résumé</a>
+</div>
+
+<main id="main" class="wrap">
+  <a class="crumb" href="../index.html#work"><svg><use href="#i-arrow-left"/></svg>All work</a>
+
+  <header class="case-hero">
+    <div class="tags"><span class="tag tag-accent">Case study · GenAI / RAG</span><span class="tag">Java · Spring Boot</span><span class="tag tag-ok">Delivered to a law firm</span></div>
+    <h1>Legal Doc Finder</h1>
+    <p class="case-tagline">Hybrid RAG search over a law firm's case files — on-premises, with answers that cite the exact page they came from.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Role</dt><dd>Sole engineer — design to delivery</dd></div>
+      <div class="fact"><dt>When</dt><dd>November 2026</dd></div>
+      <div class="fact"><dt>Client</dt><dd>A law firm in India (pilot)</dd></div>
+      <div class="fact"><dt>Code</dt><dd><span class="private"><svg><use href="#i-lock"/></svg>Private · client work</span></dd></div>
+    </dl>
+  </header>
+
+  <div class="diagram reveal" id="architecture">
+    <div class="diagram-head">
+      <span class="diagram-title">Architecture · ingestion and question answering</span>
+      <div class="legend"><span class="hot"><i></i>retrieval core</span></div>
+    </div>
+    <div class="boundary">
+      <span class="boundary-label"><svg><use href="#i-lock"/></svg>Firm's own server · local models · no cloud calls</span>
+      <div class="lane">
+        <div class="lane-label"><b>Ingest</b>nightly batch or “Index now”</div>
+        <div class="flow">
+          <div class="node"><span class="k">Files</span><span class="v">PDF · DOC · DOCX</span><span class="s">watched folder or drag-and-drop</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">De-duplicate</span><span class="v">SHA-256</span><span class="s">of the bytes, before any work</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Extract</span><span class="v">Apache Tika</span><span class="s">page by page for PDFs</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Chunk</span><span class="v">Legal chunking</span><span class="s">paragraph-aware, keeps page numbers</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Embed</span><span class="v">bge-m3</span><span class="s">dense + sparse, local sidecar</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">Index</span><span class="v">Qdrant + OpenSearch</span><span class="s">vectors · BM25</span></div>
+        </div>
+      </div>
+      <div class="branch"><span class="tick">↳</span><span><b>Review queue</b> — scanned PDFs with no text layer, garbled font encodings, near-empty, password-protected or damaged files stop here, each with one action: Mark for OCR · Index anyway · Replace · Retry · Skip.</span></div>
+      <div class="lane">
+        <div class="lane-label"><b>Ask</b>per question, streamed</div>
+        <div class="flow">
+          <div class="node"><span class="k">Question</span><span class="v">Plain English</span><span class="s">or exact “phrases”</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Rewrite</span><span class="v">Qwen3 · Ollama</span><span class="s">Resilience4j fallback</span></div>
+          <div class="arrow"></div>
+          <div class="par">
+            <div class="node"><span class="k">Keyword</span><span class="v">BM25</span></div>
+            <div class="node"><span class="k">Meaning</span><span class="v">Vectors</span></div>
+          </div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">Fuse</span><span class="v">RRF, k = 60</span><span class="s">ranks, not scores</span></div>
+          <div class="arrow"></div>
+          <div class="node hot"><span class="k">Rerank</span><span class="v">Reranker</span><span class="s">top passages re-scored</span></div>
+          <div class="arrow"></div>
+          <div class="node"><span class="k">Answer</span><span class="v">Local LLM · SSE</span><span class="s">[n] → PDF at that page</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-notes">
+      <div class="diagram-note"><b>Two indexes, one ranking</b>BM25 nails statute numbers and party names; vectors catch paraphrases. RRF merges the two rank lists without calibrating their incompatible scores.</div>
+      <div class="diagram-note"><b>Degrades instead of crashing</b>If the embedding service is down, search falls back to keywords and says so; a slow or failed rewrite never blocks the search.</div>
+      <div class="diagram-note"><b>Every answer is checkable</b>Citations open the original document in the browser's PDF viewer at the cited page — Word files are converted once and cached.</div>
+    </div>
+  </div>
+
+  <dl class="kpis">
+    <div class="kpi reveal"><dt>pilot corpus of judgments, notices, contracts and TDRs</dt><dd>10–15 GB</dd></div>
+    <div class="kpi reveal"><dt>per file, each timed and inspectable in the UI</dt><dd>6 stages</dd></div>
+    <div class="kpi reveal"><dt>recall@10 target on a gold set of real lawyer queries</dt><dd>≥ 85%</dd></div>
+    <div class="kpi reveal"><dt>search latency target on a CPU-only server</dt><dd>&lt; 4 s</dd></div>
+  </dl>
+
+  <section class="case-section reveal" aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <div class="prose">
+      <p>The firm's case files — judgments, notices, contracts, TDRs — lived in folders of PDFs and Word documents. Finding every matter that touched a particular issue meant opening files one at a time.</p>
+      <p>Two constraints shaped everything. <strong>The documents are privileged</strong>, so nothing could be sent to a cloud API: every model had to run on the firm's own machine. And <strong>legal search is unforgiving</strong>: “Section 138” and “Section 139” are different questions, a party's name has to match exactly, yet lawyers also ask in loose, everyday language.</p>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="built">
+    <h2 id="built" class="reveal">What I built</h2>
+    <div class="built">
+      <div class="built-item reveal"><h3><span>01</span>Ingestion with a paper trail</h3><p>Six stages on a background worker — de-duplicate, extract, chunk, embed, index, preview — triggered nightly or by “Index now”. Every stage's result and timing is stored per file and shown on an Inspect page.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A review queue, not silent junk</h3><p>Apache Tika extracts PDF, DOC and DOCX. Files it can't read properly — scanned, garbled, near-empty, locked, damaged — go to a queue with one action each instead of polluting the index.</p></div>
+      <div class="built-item reveal"><h3><span>03</span>Legal chunking with page memory</h3><p>Paragraph-aware passages of about 1,200 characters with 200 characters of overlap. Each chunk remembers the pages it spans, which is what makes page-level citations possible.</p></div>
+      <div class="built-item reveal"><h3><span>04</span>Hybrid retrieval</h3><p>bge-m3 dense + sparse embeddings in Qdrant and BM25 in OpenSearch, queried in parallel, fused with Reciprocal Rank Fusion and reranked. A local LLM rewrites the query first, behind a Resilience4j fallback.</p></div>
+      <div class="built-item reveal"><h3><span>05</span>Grounded, streamed answers</h3><p>The best passages are numbered [1]…[n] with file and page. A local Qwen3 model answers only from them, streamed word by word over Server-Sent Events; Stop cancels generation.</p></div>
+      <div class="built-item reveal"><h3><span>06</span>Evaluation and operations</h3><p>A gold set of real lawyer queries measures retrieval (target recall@10 ≥ 85%, under 4 s on a CPU-only server). An Operations page shows model, disk and batch health; every request is access-logged.</p></div>
+    </div>
+  </section>
+
+  <section class="case-section" aria-labelledby="decisions">
+    <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
+    <p class="lede reveal">The choices I'd expect to defend in a design review — and the reasoning behind them.</p>
+    <div class="decisions">
+      <details class="decision reveal" open>
+        <summary><span class="q">Q1</span><span class="t">Why hybrid search instead of “just embeddings”?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Legal queries need two kinds of precision. Statute numbers, citations and party names need exact tokens — embeddings happily blur “Section 138” into “Section 139”. Paraphrased questions need meaning — BM25 misses “dishonoured cheque” when the judgment says “bounced”. Running both and fusing them gets both.</p>
+          <p>I fuse with <strong>Reciprocal Rank Fusion</strong> because it only uses ranks: a BM25 score and a cosine similarity live on different scales, and RRF never has to reconcile them.</p>
+          <div class="code"><div class="code-head"><span>SearchService.java · simplified</span><span>Java</span></div><pre><code><span class="c">// Reciprocal rank fusion: score = Σ 1 / (k + rank) over every list a chunk appears in.</span>
+<span class="k">private static final int</span> RRF_K = <span class="n">60</span>;
+
+<span class="k">private static void</span> <span class="f">addRrf</span>(List&lt;Hit&gt; hits, Map&lt;Long, Double&gt; fused) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; hits.size(); i++) {
+        fused.merge(hits.get(i).chunkId(), <span class="n">1.0</span> / (RRF_K + i + <span class="n">1</span>), Double::sum);
+    }
+}</code></pre></div>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q2</span><span class="t">How do you tolerate typos without breaking legal precision?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>A query word that appears in no passage at all is probably misspelled, so the search also tries the closest words that <em>do</em> appear — one edit for words of 4–7 letters, two for 8 or more, and the first letter must match. “nihl” also searches “nihal”, and the page says so.</p>
+          <p>Just as important is what it never touches: words that exist in the corpus, words with digits, words of three letters or fewer, and anything in quotes. <strong>“Section 139” can never silently become “138”.</strong> Quoted phrases also constrain the meaning search, so it can't bring back look-alikes.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q3</span><span class="t">How do you stop the model from making things up?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>By narrowing what it's allowed to say and making every claim checkable. The model only sees numbered passages; the instructions forbid outside knowledge and force a citation on every sentence; low temperature (0.2) keeps it close to the text; and each citation links to the original page so a lawyer can verify it in one click.</p>
+          <div class="code"><div class="code-head"><span>prompts/answer-system.txt · excerpt</span><span>Prompt</span></div><pre><code>1. Use only the sources. Do not add facts, case names, citations,
+   section numbers, dates or parties from your own knowledge.
+2. Cite every statement with the number of the source it comes from,
+   in square brackets, for example [2] or [1][3].
+4. If the sources do not answer the question, say "The documents
+   found do not answer this question." Do not guess.
+5. If sources disagree, say so and cite each side.</code></pre></div>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q4</span><span class="t">What happens when a model or a file fails?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>Each part degrades instead of taking the system down. If the embedding service is unavailable, search returns keyword results with a clear “meaning search unavailable” notice. Query rewriting sits behind a Resilience4j fallback, so a slow model never blocks retrieval. Files that can't be read go to the review queue with the reason. Nothing fails silently.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q5</span><span class="t">How did you size the local models?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>By measuring on the target hardware rather than guessing. The model's “thinking” mode took <strong>199 s instead of 28 s</strong> for the same answer, so it's off. Six passages (~2,000 tokens) balance coverage against time-to-first-word, the model is preloaded when the Ask page opens, and answers stream so a lawyer sees text within seconds instead of waiting for the whole reply.</p>
+        </div>
+      </details>
+      <details class="decision reveal" open>
+        <summary><span class="q">Q6</span><span class="t">What's the security posture for privileged documents?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <div class="decision-body">
+          <p>The app binds to <code>127.0.0.1</code> only; remote access has to go through an authenticated proxy or tunnel. Every request is access-logged (who, when, what was opened). Originals are stored by content hash, and deleting a document removes every trace — stored copy, text, chunks, index entries and previews.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="next">
+    <h2 id="next">What I'd do next</h2>
+    <ul class="next-list">
+      <li><b>OCR for scanned PDFs</b>The review queue already flags them; adding OCR turns “Mark for OCR” into an automatic step.</li>
+      <li><b>Legal metadata filters</b>Court, date, parties and matter extracted at ingestion, so results can be filtered like a case database.</li>
+      <li><b>Conversations, not single questions</b>Saved questions and answers, and follow-ups that keep the context of the previous turn.</li>
+      <li><b>Per-user authentication</b>Individual logins and audit trails on the shared account, instead of relying on the network boundary.</li>
+    </ul>
+  </section>
+
+  <section class="case-section reveal" aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Apache Tika</li><li>PDFBox</li><li>bge-m3 (dense + sparse)</li><li>Qdrant</li><li>OpenSearch (BM25)</li><li>Reciprocal Rank Fusion</li><li>Reranking</li><li>Ollama</li><li>Qwen3</li><li>Resilience4j</li><li>Server-Sent Events</li><li>JUnit 5</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="More case studies">
+    <a href="../index.html#work"><span class="k">← Back</span><span class="v">All work</span></a>
+    <a href="aspirant-dna.html"><span class="k">Next case study →</span><span class="v">Aspirant DNA</span></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Avinash Kumar · <a href="mailto:avinash10418@gmail.com">avinash10418@gmail.com</a></span>
+    <span><a href="https://www.linkedin.com/in/avinash-kumar-1901b5205" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/avinashmth898" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
