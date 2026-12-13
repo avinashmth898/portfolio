@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legal Doc Finder — Hybrid RAG for legal case files · Avinash Kumar</title>
-<meta name="description" content="Case study: an on-premises hybrid RAG search engine for a law firm — Apache Tika ingestion, BM25 + vector search fused with Reciprocal Rank Fusion, reranking and page-level citations from a local LLM.">
+<title>Legal Doc Finder: hybrid RAG for legal case files | Avinash Kumar</title>
+<meta name="description" content="Case study: an on-premises hybrid RAG search engine for a law firm, with Apache Tika ingestion, BM25 + vector search fused with Reciprocal Rank Fusion, reranking and page-level citations from a local LLM.">
 <link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/legal-doc-finder.html">
 <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Legal Doc Finder — hybrid RAG search for legal case files">
+<meta property="og:title" content="Legal Doc Finder: hybrid RAG search for legal case files">
 <meta property="og:description" content="On-premises RAG for a law firm: hybrid BM25 + vector retrieval, RRF, reranking and page-level citations from a local LLM.">
 <meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar, home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
     <nav class="nav-links" aria-label="Site">
       <a href="../index.html#work" class="is-active">Work</a>
       <a href="../index.html#approach">Approach</a>
@@ -75,9 +75,9 @@
   <header class="case-hero">
     <div class="tags"><span class="tag tag-accent">Case study · GenAI / RAG</span><span class="tag">Java · Spring Boot</span><span class="tag tag-ok">Delivered to a law firm</span></div>
     <h1>Legal Doc Finder</h1>
-    <p class="case-tagline">Hybrid RAG search over a law firm's case files — on-premises, with answers that cite the exact page they came from.</p>
+    <p class="case-tagline">Hybrid RAG search over a law firm's case files, on-premises, with answers that cite the exact page they came from.</p>
     <dl class="facts">
-      <div class="fact"><dt>Role</dt><dd>Sole engineer — design to delivery</dd></div>
+      <div class="fact"><dt>Role</dt><dd>Sole engineer, design to delivery</dd></div>
       <div class="fact"><dt>When</dt><dd>November 2026</dd></div>
       <div class="fact"><dt>Client</dt><dd>A law firm in India (pilot)</dd></div>
       <div class="fact"><dt>Code</dt><dd><span class="private"><svg><use href="#i-lock"/></svg>Private · client work</span></dd></div>
@@ -107,7 +107,7 @@
           <div class="node hot"><span class="k">Index</span><span class="v">Qdrant + OpenSearch</span><span class="s">vectors · BM25</span></div>
         </div>
       </div>
-      <div class="branch"><span class="tick">↳</span><span><b>Review queue</b> — scanned PDFs with no text layer, garbled font encodings, near-empty, password-protected or damaged files stop here, each with one action: Mark for OCR · Index anyway · Replace · Retry · Skip.</span></div>
+      <div class="branch"><span class="tick">↳</span><span><b>Review queue:</b> scanned PDFs with no text layer, garbled font encodings, near-empty, password-protected or damaged files stop here, each with one action: Mark for OCR · Index anyway · Replace · Retry · Skip.</span></div>
       <div class="lane">
         <div class="lane-label"><b>Ask</b>per question, streamed</div>
         <div class="flow">
@@ -131,7 +131,7 @@
     <div class="diagram-notes">
       <div class="diagram-note"><b>Two indexes, one ranking</b>BM25 nails statute numbers and party names; vectors catch paraphrases. RRF merges the two rank lists without calibrating their incompatible scores.</div>
       <div class="diagram-note"><b>Degrades instead of crashing</b>If the embedding service is down, search falls back to keywords and says so; a slow or failed rewrite never blocks the search.</div>
-      <div class="diagram-note"><b>Every answer is checkable</b>Citations open the original document in the browser's PDF viewer at the cited page — Word files are converted once and cached.</div>
+      <div class="diagram-note"><b>Every answer is checkable</b>Citations open the original document in the browser's PDF viewer at the cited page. Word files are converted once and cached.</div>
     </div>
   </div>
 
@@ -145,7 +145,7 @@
   <section class="case-section reveal" aria-labelledby="problem">
     <h2 id="problem">The problem</h2>
     <div class="prose">
-      <p>The firm's case files — judgments, notices, contracts, TDRs — lived in folders of PDFs and Word documents. Finding every matter that touched a particular issue meant opening files one at a time.</p>
+      <p>The firm's case files (judgments, notices, contracts, TDRs) lived in folders of PDFs and Word documents. Finding every matter that touched a particular issue meant opening files one at a time.</p>
       <p>Two constraints shaped everything. <strong>The documents are privileged</strong>, so nothing could be sent to a cloud API: every model had to run on the firm's own machine. And <strong>legal search is unforgiving</strong>: “Section 138” and “Section 139” are different questions, a party's name has to match exactly, yet lawyers also ask in loose, everyday language.</p>
     </div>
   </section>
@@ -153,8 +153,8 @@
   <section class="case-section" aria-labelledby="built">
     <h2 id="built" class="reveal">What I built</h2>
     <div class="built">
-      <div class="built-item reveal"><h3><span>01</span>Ingestion with a paper trail</h3><p>Six stages on a background worker — de-duplicate, extract, chunk, embed, index, preview — triggered nightly or by “Index now”. Every stage's result and timing is stored per file and shown on an Inspect page.</p></div>
-      <div class="built-item reveal"><h3><span>02</span>A review queue, not silent junk</h3><p>Apache Tika extracts PDF, DOC and DOCX. Files it can't read properly — scanned, garbled, near-empty, locked, damaged — go to a queue with one action each instead of polluting the index.</p></div>
+      <div class="built-item reveal"><h3><span>01</span>Ingestion with a paper trail</h3><p>Six stages on a background worker (de-duplicate, extract, chunk, embed, index, preview), triggered nightly or by “Index now”. Every stage's result and timing is stored per file and shown on an Inspect page.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A review queue, not silent junk</h3><p>Apache Tika extracts PDF, DOC and DOCX. Files it can't read properly (scanned, garbled, near-empty, locked or damaged) go to a queue with one action each instead of polluting the index.</p></div>
       <div class="built-item reveal"><h3><span>03</span>Legal chunking with page memory</h3><p>Paragraph-aware passages of about 1,200 characters with 200 characters of overlap. Each chunk remembers the pages it spans, which is what makes page-level citations possible.</p></div>
       <div class="built-item reveal"><h3><span>04</span>Hybrid retrieval</h3><p>bge-m3 dense + sparse embeddings in Qdrant and BM25 in OpenSearch, queried in parallel, fused with Reciprocal Rank Fusion and reranked. A local LLM rewrites the query first, behind a Resilience4j fallback.</p></div>
       <div class="built-item reveal"><h3><span>05</span>Grounded, streamed answers</h3><p>The best passages are numbered [1]…[n] with file and page. A local Qwen3 model answers only from them, streamed word by word over Server-Sent Events; Stop cancels generation.</p></div>
@@ -164,12 +164,12 @@
 
   <section class="case-section" aria-labelledby="decisions">
     <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
-    <p class="lede reveal">The choices I'd expect to defend in a design review — and the reasoning behind them.</p>
+    <p class="lede reveal">The choices I'd expect to defend in a design review, and the reasoning behind them.</p>
     <div class="decisions">
       <details class="decision reveal" open>
         <summary><span class="q">Q1</span><span class="t">Why hybrid search instead of “just embeddings”?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>Legal queries need two kinds of precision. Statute numbers, citations and party names need exact tokens — embeddings happily blur “Section 138” into “Section 139”. Paraphrased questions need meaning — BM25 misses “dishonoured cheque” when the judgment says “bounced”. Running both and fusing them gets both.</p>
+          <p>Legal queries need two kinds of precision. Statute numbers, citations and party names need exact tokens, and embeddings happily blur “Section 138” into “Section 139”. Paraphrased questions need meaning, and BM25 misses “dishonoured cheque” when the judgment says “bounced”. Running both and fusing them gets both.</p>
           <p>I fuse with <strong>Reciprocal Rank Fusion</strong> because it only uses ranks: a BM25 score and a cosine similarity live on different scales, and RRF never has to reconcile them.</p>
           <div class="code"><div class="code-head"><span>SearchService.java · simplified</span><span>Java</span></div><pre><code><span class="c">// Reciprocal rank fusion: score = Σ 1 / (k + rank) over every list a chunk appears in.</span>
 <span class="k">private static final int</span> RRF_K = <span class="n">60</span>;
@@ -184,7 +184,7 @@
       <details class="decision reveal" open>
         <summary><span class="q">Q2</span><span class="t">How do you tolerate typos without breaking legal precision?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>A query word that appears in no passage at all is probably misspelled, so the search also tries the closest words that <em>do</em> appear — one edit for words of 4–7 letters, two for 8 or more, and the first letter must match. “nihl” also searches “nihal”, and the page says so.</p>
+          <p>A query word that appears in no passage at all is probably misspelled, so the search also tries the closest words that <em>do</em> appear: one edit for words of 4–7 letters, two for 8 or more, and the first letter must match. “nihl” also searches “nihal”, and the page says so.</p>
           <p>Just as important is what it never touches: words that exist in the corpus, words with digits, words of three letters or fewer, and anything in quotes. <strong>“Section 139” can never silently become “138”.</strong> Quoted phrases also constrain the meaning search, so it can't bring back look-alikes.</p>
         </div>
       </details>
@@ -216,7 +216,7 @@
       <details class="decision reveal" open>
         <summary><span class="q">Q6</span><span class="t">What's the security posture for privileged documents?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>The app binds to <code>127.0.0.1</code> only; remote access has to go through an authenticated proxy or tunnel. Every request is access-logged (who, when, what was opened). Originals are stored by content hash, and deleting a document removes every trace — stored copy, text, chunks, index entries and previews.</p>
+          <p>The app binds to <code>127.0.0.1</code> only; remote access has to go through an authenticated proxy or tunnel. Every request is access-logged (who, when, what was opened). Originals are stored by content hash, and deleting a document removes every trace: stored copy, text, chunks, index entries and previews.</p>
         </div>
       </details>
     </div>

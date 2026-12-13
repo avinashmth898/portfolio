@@ -1,4 +1,4 @@
-# Avinash Kumar — portfolio
+# Avinash Kumar's portfolio
 
 Live site: **https://avinashmth898.github.io/portfolio/**
 
@@ -14,7 +14,7 @@ Java backend engineer (Spring Boot, microservices) building RAG search, multi-ag
 
 ## How it's built
 
-Plain HTML, CSS and a little JavaScript — no framework and no build step, so GitHub Pages serves the files as they are.
+Plain HTML, CSS and a little JavaScript, with no framework and no build step, so GitHub Pages serves the files as they are.
 
 ```
 index.html               home page

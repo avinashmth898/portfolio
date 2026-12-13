@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EdNuvo — School management on Spring Boot &amp; React · Avinash Kumar</title>
-<meta name="description" content="Case study: a school management suite (exams, fees, students, teachers) on Spring Boot and React, deployed for four schools — fee ledgers, gapless receipts, device-bound JWT security, signed licences and one-person ops on Oracle Cloud.">
+<title>EdNuvo: school management on Spring Boot &amp; React | Avinash Kumar</title>
+<meta name="description" content="Case study: a school management suite (exams, fees, students, teachers) on Spring Boot and React, deployed for four schools: fee ledgers, gapless receipts, device-bound JWT security, signed licences and one-person ops on Oracle Cloud.">
 <link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/ednuvo.html">
 <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="EdNuvo — school management on Spring Boot & React">
+<meta property="og:title" content="EdNuvo: school management on Spring Boot & React">
 <meta property="og:description" content="Deployed for four schools: fee ledgers, gapless receipts, device-bound JWT security, signed licences and health-gated deploys.">
 <meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar, home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
     <nav class="nav-links" aria-label="Site">
       <a href="../index.html#work" class="is-active">Work</a>
       <a href="../index.html#approach">Approach</a>
@@ -75,9 +75,9 @@
   <header class="case-hero">
     <div class="tags"><span class="tag tag-accent">Case study · Full-stack</span><span class="tag">Spring Boot · React</span><span class="tag tag-ok">Deployed for 4 schools</span></div>
     <h1>EdNuvo</h1>
-    <p class="case-tagline">A school management suite — exams, fees, students and teachers — built to be safe with money and cheap to run, deployed for four schools on a free-tier cloud server.</p>
+    <p class="case-tagline">A school management suite for exams, fees, students and teachers, built to be safe with money and cheap to run, and deployed for four schools on a free-tier cloud server.</p>
     <dl class="facts">
-      <div class="fact"><dt>Role</dt><dd>Sole engineer — product, backend, frontend, ops</dd></div>
+      <div class="fact"><dt>Role</dt><dd>Sole engineer: product, backend, frontend, ops</dd></div>
       <div class="fact"><dt>When</dt><dd>2026</dd></div>
       <div class="fact"><dt>In use</dt><dd>4 schools · 1,500+ users</dd></div>
       <div class="fact"><dt>Code</dt><dd><a href="https://github.com/avinashmth898/school_crm_updated_frontend" target="_blank" rel="noopener">Frontend ↗</a> · backend private</dd></div>
@@ -89,7 +89,7 @@
       <div class="frame-bar"><i></i><i></i><i></i><span>EdNuvo · Dashboard</span></div>
       <img src="../assets/img/work/ednuvo-dashboard.jpg" alt="EdNuvo dashboard showing 220 students, 20 teaching staff, fees collected today and 110 defaulters" width="1600" height="1000">
     </a>
-    <figcaption class="shot-caption">Screens are from a local demo instance with generated, fictional data — real schools' data never leaves their servers.</figcaption>
+    <figcaption class="shot-caption">Screens are from a local demo instance with generated, fictional data. Real schools' data never leaves their servers.</figcaption>
   </figure>
   <div class="gallery reveal">
     <figure>
@@ -109,7 +109,7 @@
   <dl class="kpis">
     <div class="kpi reveal"><dt>1,500+ users, each school on its own isolated stack</dt><dd>4 schools</dd></div>
     <div class="kpi reveal"><dt>automated tests across 26 service test classes</dt><dd>165</dd></div>
-    <div class="kpi reveal"><dt>lines of code — 15K Java, 11.6K React</dt><dd>~26K</dd></div>
+    <div class="kpi reveal"><dt>lines of code: 15K Java, 11.6K React</dt><dd>~26K</dd></div>
     <div class="kpi reveal"><dt>UI languages, including Hindi, Tamil, Telugu and Bengali</dt><dd>13</dd></div>
   </dl>
 
@@ -117,7 +117,7 @@
     <h2 id="problem">The problem</h2>
     <div class="prose">
       <p>Small schools run admissions, fees and exams on registers and spreadsheets: receipts get duplicated, dues are tracked from memory and report cards take days. Commercial ERPs are expensive and assume an IT team.</p>
-      <p>EdNuvo had to be <strong>safe with money</strong>, <strong>cheap to host</strong> — a free-tier VM shared by several schools — and <strong>usable by office staff on day one</strong>, in their own language.</p>
+      <p>EdNuvo had to be <strong>safe with money</strong>, <strong>cheap to host</strong> (a free-tier VM shared by several schools) and <strong>usable by office staff on day one</strong>, in their own language.</p>
     </div>
   </section>
 
@@ -174,7 +174,7 @@
         </div>
       </div>
       <div class="diagram-notes">
-        <div class="diagram-note"><b>Isolation by instance</b>Each school gets its own containers, database, volumes and generated credentials — a missing WHERE clause can't leak data across schools.</div>
+        <div class="diagram-note"><b>Isolation by instance</b>Each school gets its own containers, database, volumes and generated credentials, so a missing WHERE clause can't leak data across schools.</div>
         <div class="diagram-note"><b>Backups you can restore</b>Nightly archives of the database and uploads with 30-day retention, a confirm-first restore script, and per-school export and import.</div>
         <div class="diagram-note"><b>Deploys a person can trust</b>Every upgrade backs up first, rebuilds only the named service and polls health; the runbook rolls back both data and code.</div>
       </div>
@@ -184,12 +184,12 @@
   <section class="case-section" aria-labelledby="built">
     <h2 id="built" class="reveal">What I built</h2>
     <div class="built">
-      <div class="built-item reveal"><h3><span>01</span>Four systems in one app</h3><p>Exam (exams, marks entry, grade bands, report and admit cards), Fee (charges, payments, refunds, defaulters, finance reports), Student (admission, search, promotion, documents) and Teacher (registration, directory, attendance) — with a ⌘K command palette and 13 UI languages.</p></div>
+      <div class="built-item reveal"><h3><span>01</span>Four systems in one app</h3><p>Exam (exams, marks entry, grade bands, report and admit cards), Fee (charges, payments, refunds, defaulters, finance reports), Student (admission, search, promotion, documents) and Teacher (registration, directory, attendance), with a ⌘K command palette and 13 UI languages.</p></div>
       <div class="built-item reveal"><h3><span>02</span>A fee engine that behaves like accounting</h3><p>Month-wise ledgers across the session with tuition, transport and annual charges; dues cleared oldest-first; a late fine applied automatically after the 10th; partial payments, refunds, gapless receipts and an append-only audit log.</p></div>
       <div class="built-item reveal"><h3><span>03</span>Security that's actually enforced</h3><p>Spring Security role checks on every route group, with unlisted paths defaulting to admin-only; JWT sessions bound to approved devices; five failed logins lock an account for 15 minutes; CORS allow-list; uploads verified by magic bytes, not Content-Type.</p></div>
-      <div class="built-item reveal"><h3><span>04</span>Signed licensing</h3><p>Ed25519-signed licence files bound to one installation. A 30-day trial, a 20-day grace period, then read-only mode — writes return HTTP 402 but nothing is hidden. Dates come from internet time with a confirmed date that never moves backward.</p></div>
+      <div class="built-item reveal"><h3><span>04</span>Signed licensing</h3><p>Ed25519-signed licence files bound to one installation. A 30-day trial, a 20-day grace period, then read-only mode, where writes return HTTP 402 but nothing is hidden. Dates come from internet time with a confirmed date that never moves backward.</p></div>
       <div class="built-item reveal"><h3><span>05</span>Ops for a team of one</h3><p>Docker Compose (Nginx + React, Spring Boot, MySQL) on Oracle Cloud's Always Free tier, a script that spins up an isolated stack for a new school, Let's Encrypt renewal, nightly backups and school export/import.</p></div>
-      <div class="built-item reveal"><h3><span>06</span>Tests and guardrails</h3><p>165 tests across 26 service test classes — fees, refunds, receipts, ledgers, report cards, auth, licensing, backups — plus DTO validation and a global exception handler with consistent error bodies.</p></div>
+      <div class="built-item reveal"><h3><span>06</span>Tests and guardrails</h3><p>165 tests across 26 service test classes (fees, refunds, receipts, ledgers, report cards, auth, licensing, backups), plus DTO validation and a global exception handler with consistent error bodies.</p></div>
     </div>
   </section>
 
@@ -234,9 +234,9 @@
         </div>
       </details>
       <details class="decision reveal" open>
-        <summary><span class="q">Q4</span><span class="t">Why no Flyway migrations — yet?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <summary><span class="q">Q4</span><span class="t">Why no Flyway migrations yet?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>Deliberately. Almost every change so far added columns or tables, which Hibernate's <code>ddl-auto=update</code> handles; the rare rename or drop is scripted as a one-off step in the upgrade script under a version check. Introducing Flyway properly means generating a baseline from a real database that already holds live fee data — I'd rather do that from production than guess a baseline schema.</p>
+          <p>Deliberately. Almost every change so far added columns or tables, which Hibernate's <code>ddl-auto=update</code> handles; the rare rename or drop is scripted as a one-off step in the upgrade script under a version check. Introducing Flyway properly means generating a baseline from a real database that already holds live fee data. I'd rather do that from production than guess a baseline schema.</p>
         </div>
       </details>
       <details class="decision reveal" open>
@@ -248,7 +248,7 @@
       <details class="decision reveal" open>
         <summary><span class="q">Q6</span><span class="t">How do you deploy safely as one person?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>Every upgrade — from GitHub Actions or by hand — takes a backup first, rebuilds only the service being upgraded and polls <code>/actuator/health</code> for up to a minute. If it never turns healthy, the runbook rolls back both the data (restore script) and the code (previous tag). Login lockout and device locks are in-process today because each school runs one backend; behind a load balancer they'd move to the database.</p>
+          <p>Every upgrade, from GitHub Actions or by hand, takes a backup first, rebuilds only the service being upgraded and polls <code>/actuator/health</code> for up to a minute. If it never turns healthy, the runbook rolls back both the data (restore script) and the code (previous tag). Login lockout and device locks are in-process today because each school runs one backend; behind a load balancer they'd move to the database.</p>
         </div>
       </details>
     </div>

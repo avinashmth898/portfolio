@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DataBroker — Spring Boot microservices for data pipelines &amp; usage billing · Avinash Kumar</title>
-<meta name="description" content="Case study: a data marketplace on Java 17 / Spring Boot 3 microservices — a streaming DAG engine with back-pressure, seven live connectors, PII masking and usage-based billing.">
+<title>DataBroker: Spring Boot microservices for data pipelines &amp; usage billing | Avinash Kumar</title>
+<meta name="description" content="Case study: a data marketplace on Java 17 / Spring Boot 3 microservices, featuring a streaming DAG engine with back-pressure, seven live connectors, PII masking and usage-based billing.">
 <link rel="canonical" href="https://avinashmth898.github.io/portfolio/work/databroker.html">
 <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="article">
-<meta property="og:title" content="DataBroker — data pipelines & usage billing on Spring Boot microservices">
+<meta property="og:title" content="DataBroker: data pipelines & usage billing on Spring Boot microservices">
 <meta property="og:description" content="A streaming DAG engine that processes a 2M-row file in a 256 MB heap, seven live connectors and BigDecimal usage billing.">
 <meta property="og:image" content="https://avinashmth898.github.io/portfolio/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html" aria-label="Avinash Kumar — home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
+    <a class="brand" href="../index.html" aria-label="Avinash Kumar, home"><span class="brand-mark">AK</span><span>Avinash Kumar</span></a>
     <nav class="nav-links" aria-label="Site">
       <a href="../index.html#work" class="is-active">Work</a>
       <a href="../index.html#approach">Approach</a>
@@ -74,7 +74,7 @@
   <header class="case-hero">
     <div class="tags"><span class="tag tag-accent">Case study · Java microservices</span><span class="tag">Data engineering</span><span class="tag">Personal project</span></div>
     <h1>DataBroker</h1>
-    <p class="case-tagline">A data marketplace on Spring Boot microservices — visual ETL pipelines, live connectors and usage-based billing.</p>
+    <p class="case-tagline">A data marketplace on Spring Boot microservices, with visual ETL pipelines, live connectors and usage-based billing.</p>
     <dl class="facts">
       <div class="fact"><dt>Role</dt><dd>Sole engineer</dd></div>
       <div class="fact"><dt>When</dt><dd>2026</dd></div>
@@ -88,7 +88,7 @@
       <div class="frame-bar"><i></i><i></i><i></i><span>DataBroker · Pipeline Studio · dry run</span></div>
       <img src="../assets/img/work/databroker-studio.jpg" alt="Pipeline Studio showing a seven-node pipeline and a dry-run table of records in and out per step" width="1600" height="1000">
     </a>
-    <figcaption class="shot-caption">Pipeline Studio: Source → Read CSV → two filters → Mask PII → Write NDJSON → buyer. The dry run reports records in and out, output size and time for every node, plus the estimated charge — without delivering or billing anything.</figcaption>
+    <figcaption class="shot-caption">Pipeline Studio: Source → Read CSV → two filters → Mask PII → Write NDJSON → buyer. The dry run reports records in and out, output size and time for every node, plus the estimated charge, without delivering or billing anything.</figcaption>
   </figure>
   <div class="gallery reveal" style="grid-template-columns: 1.4fr 1fr">
     <figure>
@@ -102,16 +102,16 @@
   </div>
 
   <dl class="kpis">
-    <div class="kpi reveal"><dt>heap for a 2M-row, 171 MB CSV — the old engine ran out of memory at 1 GB</dt><dd>256 MB</dd></div>
+    <div class="kpi reveal"><dt>heap for a 2M-row, 171 MB CSV; the old engine ran out of memory at 1 GB</dt><dd>256 MB</dd></div>
     <div class="kpi reveal"><dt>live connectors behind one plug-in interface</dt><dd>7</dd></div>
-    <div class="kpi reveal"><dt>operations and data formats — any format to any other</dt><dd>15 · 6</dd></div>
+    <div class="kpi reveal"><dt>operations and data formats, any format to any other</dt><dd>15 · 6</dd></div>
     <div class="kpi reveal"><dt>records on a live 1M-row run (8-core laptop, shown above)</dt><dd>~245K/s</dd></div>
   </dl>
 
   <section class="case-section reveal" aria-labelledby="problem">
     <h2 id="problem">The problem</h2>
     <div class="prose">
-      <p>Data sellers have datasets in whatever format they happen to use. Buyers need them filtered, stripped of personal data and delivered in their own format — and both sides need billing they can audit.</p>
+      <p>Data sellers have datasets in whatever format they happen to use. Buyers need them filtered, stripped of personal data and delivered in their own format, and both sides need billing they can audit.</p>
       <p>Done by hand, that's a one-off script per buyer, personal data copied around in plain text and invoices nobody can reproduce. DataBroker turns it into <strong>a pipeline you can draw</strong>, <strong>an engine that streams any file size</strong> and <strong>a bill computed from what was actually delivered</strong>.</p>
     </div>
   </section>
@@ -189,22 +189,22 @@
     <h2 id="built" class="reveal">What I built</h2>
     <div class="built">
       <div class="built-item reveal"><h3><span>01</span>Five services, one gateway</h3><p>Source, sink, pipeline and billing services behind Spring Cloud Gateway, which also serves the Pipeline Studio. Each service owns its database; the whole stack starts with one Docker Compose command.</p></div>
-      <div class="built-item reveal"><h3><span>02</span>A framework-free engine</h3><p>Pure Java + Jackson in a shared module: a DataFrame model, 6 formats (CSV, TSV, PSV, JSON, NDJSON and XXE-hardened XML) and 15 operations from one registry. Adding an operation is one <code>register(...)</code> call — the Studio palette and forms generate themselves.</p></div>
+      <div class="built-item reveal"><h3><span>02</span>A framework-free engine</h3><p>Pure Java + Jackson in a shared module: a DataFrame model, 6 formats (CSV, TSV, PSV, JSON, NDJSON and XXE-hardened XML) and 15 operations from one registry. Adding an operation is one <code>register(...)</code> call; the Studio palette and forms generate themselves.</p></div>
       <div class="built-item reveal"><h3><span>03</span>DAG validation and dry runs</h3><p>One input per node, fan-out allowed, cycles rejected by topological sort. Preview runs the first 1,000 records through every node and shows counts, samples, the exact output and the estimated charge.</p></div>
       <div class="built-item reveal"><h3><span>04</span>A streaming re-engineering</h3><p>The original in-memory engine ran out of memory at 1 GB of heap. The streaming version pushes chunks through a worker pool with bounded memory and order-preserving output. Runs are asynchronous (<code>202 Accepted</code>) with live records/s and MB/s.</p></div>
-      <div class="built-item reveal"><h3><span>05</span>Seven live connectors</h3><p>S3 (hand-written SigV4, parallel multipart upload), Snowflake, PostgreSQL/MySQL, MongoDB, Kafka, Elasticsearch/OpenSearch and REST — loaded through Java's ServiceLoader, so a missing driver disables just that one connector.</p></div>
+      <div class="built-item reveal"><h3><span>05</span>Seven live connectors</h3><p>S3 (hand-written SigV4, parallel multipart upload), Snowflake, PostgreSQL/MySQL, MongoDB, Kafka, Elasticsearch/OpenSearch and REST, loaded through Java's ServiceLoader, so a missing driver disables just that one connector.</p></div>
       <div class="built-item reveal"><h3><span>06</span>Usage-based billing</h3><p>BigDecimal metering of bytes actually delivered: the seller's price per MB, a platform transport fee, processing per 1,000 records, 18% GST and an 80% seller revenue share, rolled into numbered invoices with a printable view.</p></div>
     </div>
   </section>
 
   <section class="case-section" aria-labelledby="decisions">
     <h2 id="decisions" class="reveal">Decisions worth asking me about</h2>
-    <p class="lede reveal">Concurrency, money and security — the three places where a data platform quietly goes wrong.</p>
+    <p class="lede reveal">Concurrency, money and security: the three places where a data platform quietly goes wrong.</p>
     <div class="decisions">
       <details class="decision reveal" open>
-        <summary><span class="q">Q1</span><span class="t">How does memory stay flat on any file size — without scrambling the output?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <summary><span class="q">Q1</span><span class="t">How does memory stay flat on any file size without scrambling the output?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>The reader only tops up the pool while fewer than <code>maxInFlight</code> chunks are in progress, so memory is bounded by design and back-pressure is just the reader waiting. Workers finish in any order, but results are drained from a queue of futures <strong>oldest first</strong>, so the writer sees chunks in the order they were read — no global sort, no reordering buffer.</p>
+          <p>The reader only tops up the pool while fewer than <code>maxInFlight</code> chunks are in progress, so memory is bounded by design and back-pressure is just the reader waiting. Workers finish in any order, but results are drained from a queue of futures <strong>oldest first</strong>, so the writer sees chunks in the order they were read, with no global sort and no reordering buffer.</p>
           <div class="code"><div class="code-head"><span>StreamingEngine.java · ParallelStage.next()</span><span>Java</span></div><pre><code><span class="c">// Keep the pool busy: top up the queue (this is where reading overlaps with processing).</span>
 <span class="k">while</span> (!upstreamDone &amp;&amp; inFlight.size() &lt; settings.maxInFlight()) {
     Piece p = upstream.next();
@@ -217,7 +217,7 @@ Future&lt;Piece&gt; oldest = inFlight.pollFirst();
         </div>
       </details>
       <details class="decision reveal" open>
-        <summary><span class="q">Q2</span><span class="t">Why bill on delivered bytes — and how do you avoid billing twice?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
+        <summary><span class="q">Q2</span><span class="t">Why bill on delivered bytes, and how do you avoid billing twice?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
           <p>Metering happens at the sink, after filtering and format conversion: a buyer who filters a 1 GB dataset down to 10 MB pays for 10 MB of data, plus processing on the records read. All amounts are <code>BigDecimal</code> with explicit rounding.</p>
           <p>Scheduled “streamline” runs re-run a pipeline only when a source dataset's version has changed. Kafka offsets are committed only after delivery, so each run gets just the new messages, and OpenSearch writes can use an id field so re-runs are idempotent.</p>
@@ -238,7 +238,7 @@ Future&lt;Piece&gt; oldest = inFlight.pollFirst();
       <details class="decision reveal" open>
         <summary><span class="q">Q5</span><span class="t">Why database-per-service for an MVP?</span><svg class="chev"><use href="#i-chevron"/></svg></summary>
         <div class="decision-body">
-          <p>It keeps ownership honest: billing can't “just read” the pipeline tables, so every dependency is an explicit REST contract I can test, version and later move to events. The cost is that cross-service reports need APIs instead of joins — which is the right pressure for the operations dashboard to be built on real endpoints.</p>
+          <p>It keeps ownership honest: billing can't “just read” the pipeline tables, so every dependency is an explicit REST contract I can test, version and later move to events. The cost is that cross-service reports need APIs instead of joins, which is the right pressure for the operations dashboard to be built on real endpoints.</p>
         </div>
       </details>
       <details class="decision reveal" open>
