@@ -401,6 +401,9 @@ code, kbd { font-family: var(--mono); font-size: 0.88em; }
 .card-k { font-family: var(--mono); font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
 .card h3 { font-size: 18px; margin-bottom: 4px; }
 .card p:not(.card-k) { font-size: 15px; color: var(--text-2); margin: 8px 0 0; }
+.cert-thumb { display: block; margin-top: 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) - 4px); overflow: hidden; transition: border-color .2s; }
+.cert-thumb:hover { border-color: var(--text-3); }
+.cert-thumb img { display: block; width: 100%; height: auto; }
 
 /* ---------- contact ---------- */
 .contact {
